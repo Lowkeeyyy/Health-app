@@ -52,7 +52,7 @@ class DashboardScreen extends StatelessWidget {
               height: 300,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: AppColors.accentPink.withOpacity(0.15),
+                color: AppColors.accentPink.withValues(alpha: 0.15),
               ),
             ),
           ),
@@ -64,7 +64,7 @@ class DashboardScreen extends StatelessWidget {
               height: 200,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: AppColors.accentCyan.withOpacity(0.15),
+                color: AppColors.accentCyan.withValues(alpha: 0.15),
               ),
             ),
           ),
@@ -112,7 +112,7 @@ class DashboardScreen extends StatelessWidget {
             children: [
               Text(
                 "Welcome back,",
-                style: TextStyle(color: Colors.white.withOpacity(0.6), fontSize: 16),
+                style: TextStyle(color: Colors.white.withValues(alpha: 0.6), fontSize: 16),
               ),
               Text(
                 provider.profile?.name ?? "User",
@@ -121,7 +121,7 @@ class DashboardScreen extends StatelessWidget {
             ],
           ),
           CircleAvatar(
-            backgroundColor: AppColors.accentCyan.withOpacity(0.2),
+            backgroundColor: AppColors.accentCyan.withValues(alpha: 0.2),
             child: const Icon(Icons.person, color: AppColors.accentCyan),
           ),
         ],
@@ -154,7 +154,7 @@ class DashboardScreen extends StatelessWidget {
                 child: CircularProgressIndicator(
                   value: progress,
                   strokeWidth: 15,
-                  backgroundColor: Colors.white.withOpacity(0.05),
+                  backgroundColor: Colors.white.withValues(alpha: 0.05),
                   valueColor: const AlwaysStoppedAnimation<Color>(AppColors.accentCyan),
                 ),
               ),
@@ -164,7 +164,7 @@ class DashboardScreen extends StatelessWidget {
                     "${(progress * 100).toInt()}%",
                     style: const TextStyle(fontSize: 32, fontWeight: FontWeight.bold),
                   ),
-                  Text("Goal", style: TextStyle(color: Colors.white.withOpacity(0.5))),
+                  Text("Goal", style: TextStyle(color: Colors.white.withValues(alpha: 0.5))),
                 ],
               ),
             ],
@@ -173,7 +173,7 @@ class DashboardScreen extends StatelessWidget {
           Container(
             padding: const EdgeInsets.symmetric(vertical: 12),
             decoration: BoxDecoration(
-              color: AppColors.accentGreen.withOpacity(0.1),
+              color: AppColors.accentGreen.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(12),
             ),
             child: Row(
@@ -197,7 +197,7 @@ class DashboardScreen extends StatelessWidget {
     return Column(
       crossAxisAlignment: label == "Target" ? CrossAxisAlignment.end : CrossAxisAlignment.start,
       children: [
-        Text(label, style: TextStyle(color: Colors.white.withOpacity(0.5))),
+        Text(label, style: TextStyle(color: Colors.white.withValues(alpha: 0.5))),
         Text(value, style: TextStyle(color: color, fontSize: 20, fontWeight: FontWeight.bold)),
       ],
     );
@@ -213,7 +213,7 @@ class DashboardScreen extends StatelessWidget {
       children: [
         const Text("Recent Activity", style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
         const SizedBox(height: 15),
-        ...provider.meals.map((meal) => _buildMealItem(meal, provider)).toList(),
+        ...provider.meals.map((meal) => _buildMealItem(meal, provider)),
       ],
     );
   }
@@ -228,7 +228,7 @@ class DashboardScreen extends StatelessWidget {
             Container(
               padding: const EdgeInsets.all(10),
               decoration: BoxDecoration(
-                color: AppColors.accentCyan.withOpacity(0.1),
+                color: AppColors.accentCyan.withValues(alpha: 0.1),
                 shape: BoxShape.circle,
               ),
               child: const Icon(Icons.restaurant, color: AppColors.accentCyan, size: 20),
@@ -239,7 +239,7 @@ class DashboardScreen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(meal.customName ?? meal.category, style: const TextStyle(fontWeight: FontWeight.bold)),
-                  Text(DateFormat('MMM d, h:mm a').format(meal.date), style: TextStyle(fontSize: 12, color: Colors.white.withOpacity(0.5))),
+                  Text(DateFormat('MMM d, h:mm a').format(meal.date), style: TextStyle(fontSize: 12, color: Colors.white.withValues(alpha: 0.5))),
                 ],
               ),
             ),

@@ -15,7 +15,7 @@ class GlassCard extends StatelessWidget {
   final double borderRadius;
   final EdgeInsets padding;
 
-  const GlassCard({
+  const GlassCard({super.key, 
     required this.child,
     this.borderRadius = 20,
     this.padding = const EdgeInsets.all(20),
