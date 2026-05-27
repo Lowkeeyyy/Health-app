@@ -1,0 +1,13 @@
+{
+  "meals": [],
+  "workouts": [],
+  "profile": {
+    "name": "User",
+    "weightKg": 70,
+    "heightCm": 170,
+    "age": 25,
+    "isMale": true,
+    "isEmailVerified": false,
+    "lastCloudSync": null
+  }
+}
